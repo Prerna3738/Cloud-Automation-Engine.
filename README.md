@@ -49,3 +49,24 @@ This project uses **Service Account Key** authentication to interact with Google
 * **Principle of Least Privilege:** The service account is restricted to the `BigQuery Data Editor` role, limiting access to only what is necessary for the script to function.
 * **Credential Masking:** The `credentials.json` file is explicitly excluded from version control using a `.gitignore` file to prevent security breaches and unauthorized cloud access.
 * **Non-Interactive Auth:** The pipeline uses a JSON key file, allowing the automation to run on a schedule without requiring a manual user login.
+
+Run the Engine
+
+Run the automation script to process logs and push to BigQuery:
+
+Bash
+python engine.py
+
+Project Structure
+engine.py: Core automation logic and cloud connector.
+
+generate_data.py: Script to simulate real-world system log generation.
+
+system.log: Automatically generated audit trail (Observability).
+
+requirements.txt: List of dependencies for environment reproducibility.
+
+🛡 Security & Compliance
+Credential Safety: The credentials.json file is explicitly listed in .gitignore to prevent accidental exposure of cloud keys.
+
+Data Governance: Regional data locality was selected during GCP setup to comply with standard data sovereignty and compliance requirements.
